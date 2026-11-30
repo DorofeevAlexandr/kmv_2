@@ -64,6 +64,21 @@ class PostgresDataLoader:
                 params['description'] = 'description'
                 self.add_line_params_record(params=params)
 
+    def add_line_params(self):
+        params = {}
+        params['line_number'] = '82'
+        params['name'] = 'bak2'
+        params['pseudonym'] = 'bak2'
+        params['port'] = 'bak1'
+        params['modbus_adr'] = '82'
+        params['department'] = '2'
+        params['number_of_display'] = '5'
+        params['cable_number'] = '1'
+        params['cable_connection_number'] = 0
+        params['k'] = 1
+        params['created_dt'] = dt.datetime.now()
+        params['description'] = 'description'
+        self.add_line_params_record(params=params)
 
 if __name__ == '__main__':
     load_dotenv()
@@ -71,12 +86,13 @@ if __name__ == '__main__':
            'user':  os.environ.get('DB_USER'),
            'password': os.environ.get('DB_PASSWORD'),
            # 'host': os.environ.get('DB_HOST', 'db'),
-           # 'host': '192.168.211.247',
-           'host': 'localhost',
+           'host': '192.168.0.246',
+           # 'host': 'localhost',
            'port': os.environ.get('DB_PORT', 5432),
            }
     with psycopg2.connect(**dsl, cursor_factory=DictCursor) as connection:
         print(connection)
         pdl = PostgresDataLoader(connection)
-        pdl.upload_line_params(file_name='/home/amd/projects/kmv_2/scripts/lines.csv')
+        # pdl.upload_line_params(file_name='/home/amd/projects/kmv_2/scripts/lines.csv')
+        pdl.add_line_params()
         print('Записей в таблице lines  = ', pdl.count_records( 'lines'))
