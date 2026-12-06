@@ -4,7 +4,8 @@ import locale
 
 
 from django.forms.models import model_to_dict
-from django.http import HttpResponse, HttpResponseNotFound, Http404, HttpResponseRedirect, HttpResponsePermanentRedirect
+from django.http import (HttpResponse, HttpResponseNotFound, Http404, HttpResponseRedirect,
+                         HttpResponsePermanentRedirect, JsonResponse)
 from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
 from django.template.loader import render_to_string
@@ -336,6 +337,19 @@ def connection_with_counters(request):
         'menu': menu_tuning,
     }
     return render(request, 'lines/lines_connections.html', context=data)
+
+
+def get_today_statistic(request, line_number):
+    lines = get_lines_from_base()
+    time, smale_speed_lines, lines_statistic = get_data_in_select_date(dt.datetime.today())
+
+    data = {
+        # 'lines22': sorted(lines, key=lambda l: l["line_number"])[line_number-1],
+        # 'lines_statistic22': lines_statistic[line_number-1],
+        'data' : sorted(lines, key=lambda l: l["line_number"])[line_number-1] | lines_statistic[line_number-1],
+    }
+    # print(f'{data=}')
+    return JsonResponse(data)
 
 
 def page_not_found(request, exception):

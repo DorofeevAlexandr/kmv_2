@@ -15,4 +15,5 @@ urlpatterns = [
     path('tuning', views.tuning, name='tuning'),
     path('line/<int:line_number>/', views.update_line, name='line'),
     path('connection_with_counters', views.connection_with_counters, name='connection_with_counters'),
+    path('get_today_statistic/<int:line_number>/', views.get_today_statistic, name='get_today_statistic'),
 ]
