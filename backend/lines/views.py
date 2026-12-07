@@ -342,14 +342,14 @@ def connection_with_counters(request):
 
 def get_today_statistic(request, line_number):
     start_time = t.time()
-    lines = get_lines_from_base()
     time, smale_speed_lines, lines_statistic = get_data_in_select_date(dt.datetime.today())
     end_time = t.time()
     data = {
         # 'lines22': sorted(lines, key=lambda l: l["line_number"])[line_number-1],
         # 'lines_statistic22': lines_statistic[line_number-1],
-        'data' : sorted(lines, key=lambda l: l["line_number"])[line_number-1] | lines_statistic[line_number-1],
+        'data' : get_lines_params_from_base()[line_number-1] | lines_statistic[line_number-1],
         'execution_time' : f'{(end_time - start_time) * 1000:.3f} ms',
+        # 'lines_params': get_lines_params_from_base()[line_number-1],
     }
     # print(f'{data=}')
     return JsonResponse(data)
