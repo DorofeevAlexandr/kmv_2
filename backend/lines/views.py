@@ -2,6 +2,7 @@ import datetime as dt
 from dateutil.relativedelta import relativedelta
 import time as t
 import locale
+from zoneinfo import ZoneInfo
 
 
 from django.forms.models import model_to_dict
@@ -349,6 +350,7 @@ def get_today_statistic(request, line_number):
         # 'lines_statistic22': lines_statistic[line_number-1],
         'data' : get_lines_params_from_base()[line_number-1] | lines_statistic[line_number-1],
         'execution_time' : f'{(end_time - start_time) * 1000:.3f} ms',
+        'update_datetime' : f'{dt.datetime.now(tz=ZoneInfo("Europe/Moscow"))}'
         # 'lines_params': get_lines_params_from_base()[line_number-1],
     }
     # print(f'{data=}')
